@@ -1,0 +1,55 @@
+running egg_info
+creating ../build/bev_terrain_perception/bev_terrain_perception.egg-info
+writing ../build/bev_terrain_perception/bev_terrain_perception.egg-info/PKG-INFO
+writing dependency_links to ../build/bev_terrain_perception/bev_terrain_perception.egg-info/dependency_links.txt
+writing entry points to ../build/bev_terrain_perception/bev_terrain_perception.egg-info/entry_points.txt
+writing requirements to ../build/bev_terrain_perception/bev_terrain_perception.egg-info/requires.txt
+writing top-level names to ../build/bev_terrain_perception/bev_terrain_perception.egg-info/top_level.txt
+writing manifest file '../build/bev_terrain_perception/bev_terrain_perception.egg-info/SOURCES.txt'
+reading manifest file '../build/bev_terrain_perception/bev_terrain_perception.egg-info/SOURCES.txt'
+writing manifest file '../build/bev_terrain_perception/bev_terrain_perception.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/srivatsan/bev_terrain_perception/build/bev_terrain_perception/build
+creating /home/srivatsan/bev_terrain_perception/build/bev_terrain_perception/build/lib
+creating /home/srivatsan/bev_terrain_perception/build/bev_terrain_perception/build/lib/bev_terrain_perception
+copying bev_terrain_perception/bev_common.py -> /home/srivatsan/bev_terrain_perception/build/bev_terrain_perception/build/lib/bev_terrain_perception
+copying bev_terrain_perception/bev_roughness_node.py -> /home/srivatsan/bev_terrain_perception/build/bev_terrain_perception/build/lib/bev_terrain_perception
+copying bev_terrain_perception/bev_derivatives_node.py -> /home/srivatsan/bev_terrain_perception/build/bev_terrain_perception/build/lib/bev_terrain_perception
+copying bev_terrain_perception/__init__.py -> /home/srivatsan/bev_terrain_perception/build/bev_terrain_perception/build/lib/bev_terrain_perception
+copying bev_terrain_perception/bev_height_node.py -> /home/srivatsan/bev_terrain_perception/build/bev_terrain_perception/build/lib/bev_terrain_perception
+copying bev_terrain_perception/bev_residual_height_node.py -> /home/srivatsan/bev_terrain_perception/build/bev_terrain_perception/build/lib/bev_terrain_perception
+running install
+running install_lib
+creating /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/lib/python3.10/site-packages/bev_terrain_perception
+copying /home/srivatsan/bev_terrain_perception/build/bev_terrain_perception/build/lib/bev_terrain_perception/bev_common.py -> /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/lib/python3.10/site-packages/bev_terrain_perception
+copying /home/srivatsan/bev_terrain_perception/build/bev_terrain_perception/build/lib/bev_terrain_perception/bev_roughness_node.py -> /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/lib/python3.10/site-packages/bev_terrain_perception
+copying /home/srivatsan/bev_terrain_perception/build/bev_terrain_perception/build/lib/bev_terrain_perception/bev_derivatives_node.py -> /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/lib/python3.10/site-packages/bev_terrain_perception
+copying /home/srivatsan/bev_terrain_perception/build/bev_terrain_perception/build/lib/bev_terrain_perception/__init__.py -> /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/lib/python3.10/site-packages/bev_terrain_perception
+copying /home/srivatsan/bev_terrain_perception/build/bev_terrain_perception/build/lib/bev_terrain_perception/bev_height_node.py -> /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/lib/python3.10/site-packages/bev_terrain_perception
+copying /home/srivatsan/bev_terrain_perception/build/bev_terrain_perception/build/lib/bev_terrain_perception/bev_residual_height_node.py -> /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/lib/python3.10/site-packages/bev_terrain_perception
+byte-compiling /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/lib/python3.10/site-packages/bev_terrain_perception/bev_common.py to bev_common.cpython-310.pyc
+byte-compiling /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/lib/python3.10/site-packages/bev_terrain_perception/bev_roughness_node.py to bev_roughness_node.cpython-310.pyc
+byte-compiling /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/lib/python3.10/site-packages/bev_terrain_perception/bev_derivatives_node.py to bev_derivatives_node.cpython-310.pyc
+byte-compiling /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/lib/python3.10/site-packages/bev_terrain_perception/__init__.py to __init__.cpython-310.pyc
+byte-compiling /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/lib/python3.10/site-packages/bev_terrain_perception/bev_height_node.py to bev_height_node.cpython-310.pyc
+byte-compiling /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/lib/python3.10/site-packages/bev_terrain_perception/bev_residual_height_node.py to bev_residual_height_node.cpython-310.pyc
+running install_data
+creating /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/share/ament_index
+creating /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/share/ament_index/resource_index
+creating /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/share/ament_index/resource_index/packages
+copying resource/bev_terrain_perception -> /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/share/ament_index/resource_index/packages
+copying package.xml -> /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/share/bev_terrain_perception
+copying README.md -> /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/share/bev_terrain_perception
+creating /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/share/bev_terrain_perception/launch
+copying launch/bev_terrain.launch.py -> /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/share/bev_terrain_perception/launch
+creating /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/share/bev_terrain_perception/config
+copying config/bev_terrain.yaml -> /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/share/bev_terrain_perception/config
+running install_egg_info
+Copying ../build/bev_terrain_perception/bev_terrain_perception.egg-info to /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/lib/python3.10/site-packages/bev_terrain_perception-0.1.0-py3.10.egg-info
+running install_scripts
+Installing bev_derivatives_node script to /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/lib/bev_terrain_perception
+Installing bev_height_node script to /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/lib/bev_terrain_perception
+Installing bev_residual_height_node script to /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/lib/bev_terrain_perception
+Installing bev_roughness_node script to /home/srivatsan/bev_terrain_perception/install/bev_terrain_perception/lib/bev_terrain_perception
+writing list of installed files to '/home/srivatsan/bev_terrain_perception/build/bev_terrain_perception/install.log'

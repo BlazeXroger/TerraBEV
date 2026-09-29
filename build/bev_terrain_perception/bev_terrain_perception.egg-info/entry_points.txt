@@ -1,6 +1,0 @@
-[console_scripts]
-bev_derivatives_node = bev_terrain_perception.bev_derivatives_node:main
-bev_height_node = bev_terrain_perception.bev_height_node:main
-bev_residual_height_node = bev_terrain_perception.bev_residual_height_node:main
-bev_roughness_node = bev_terrain_perception.bev_roughness_node:main
-

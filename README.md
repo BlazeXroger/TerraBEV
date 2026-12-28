@@ -290,7 +290,7 @@ TerraBEV-Fusion was selected based on validation performance, negative-obstacle 
 
 <p align="center">
   <img
-    src="Terrabev_final_architecture.png"
+    src="TerraBEV_architecture_diagram.png"
     alt="TerraBEV final architecture showing stereo point-cloud processing, seven geometric BEV representations, reliability-aware feature fusion, lightweight multi-scale encoder-decoder, crater segmentation and metric geometry reconstruction"
     width="100%"
   />

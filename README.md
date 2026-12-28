@@ -126,17 +126,7 @@ All seven representations are derived from the same stereo point cloud. The fina
 
 ### Terrain-Relative Reference Estimation
 
-An important challenge in negative-obstacle detection is distinguishing genuine depressions from naturally inclined terrain.
-
-The terrain-relative residual is defined as:
-
-\[
-R(x,y)=H(x,y)-H_{\mathrm{ref}}(x,y)
-\]
-
-where \(H(x,y)\) is the measured elevation and \(H_{\mathrm{ref}}(x,y)\) is the estimated surrounding terrain surface.
-
-Three approaches were investigated:
+An important challenge in negative-obstacle detection is distinguishing genuine depressions from naturally inclined terrain. Three approaches were investigated:
 
 - **Global plane estimation:** Computationally simple but unable to account for significant local terrain variations.
 - **Original local reference estimation:** Adapts to surrounding elevation but may be contaminated by depression points.
@@ -274,19 +264,7 @@ The learned architectures were implemented using PyTorch and trained with compar
 | Training precision | Mixed precision FP16 |
 | Segmentation threshold search | 0.30 to 0.70 |
 
-The training objective combined binary cross-entropy, Dice loss and auxiliary depth regression:
-
-\[
-L=L_{\mathrm{BCE}}+L_{\mathrm{Dice}}+\lambda_d L_{\mathrm{depth}}
-\]
-
-where:
-
-\[
-\lambda_d=0.5
-\]
-
-Each training run retained its best validation-performing checkpoint instead of automatically using the final training epoch.
+The training objective combined binary cross-entropy, Dice loss and auxiliary depth regression. Each training run retained its best validation-performing checkpoint instead of automatically using the final training epoch.
 
 ### Architectural Decisions from Comparative Experiments
 
@@ -309,6 +287,7 @@ Two lightweight architectures were developed during the final phase:
 - **E09: TerraBEV Fusion**
 
 TerraBEV-Fusion was selected based on validation performance, negative-obstacle differentiation, computational efficiency and robustness. It was subsequently renamed **TerraBEV** as the final architecture.
+
 
 ### Reliability-Aware Geometric Feature Fusion
 
@@ -484,27 +463,6 @@ The package receives a ZED stereo `PointCloud2` stream and generates physically 
 
 These nine published maps are distinct from the seven selected inputs to the final learned architecture.
 
-### Persistent Point-Cloud Accumulation
-
-The height-processing node maintains three sufficient statistics per BEV cell:
-
-\[
-N,\qquad \sum z,\qquad \sum z^2
-\]
-
-Mean height:
-
-\[
-H=\frac{\sum z}{N}
-\]
-
-Height spread:
-
-\[
-\sigma_z=\sqrt{\frac{\sum z^2}{N}-H^2}
-\]
-
-Incoming point clouds are transformed into a fixed target frame so that observations from different rover positions remain registered to the same grid.
 
 ### Efficient Geometric Processing
 
@@ -600,8 +558,6 @@ TerraBEV/
 └── results/
     └── figures/
 ```
-
-The final report describes E04, but its original notebook is not included in the current repository snapshot. The comparison workflow may require separately generated E04 results.
 
 The raw TerraBEV dataset is hosted separately on Kaggle and is not duplicated in this repository.
 

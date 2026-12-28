@@ -1,10 +1,6 @@
 # TerraBEV: Terrain Reconstruction Using a Single Stereo Camera
 
-**TerraBEV** is a geometry-aware terrain perception framework developed for autonomous lunar excavation rovers. It uses stereo-derived 3D point clouds to detect craters and other negative terrain obstacles, distinguish between different depression types and reconstruct observable crater geometry.
-
-The project investigates how physically meaningful Bird's-Eye-View (BEV) representations combined with reliability-aware feature fusion and lightweight neural networks can enable efficient terrain understanding using a single stereo camera.
-
-The final architecture was developed through systematic experimentation involving direct point-cloud geometry, classical computer vision, conventional U-Net architectures, an adapted SqUNet-inspired network and lightweight geometric feature-fusion models.
+**TerraBEV** is a geometry-aware terrain perception framework developed for autonomous lunar excavation rovers. It uses stereo-derived 3D point clouds to detect craters and other negative terrain obstacles, distinguish between different depression types and reconstruct observable crater geometry. The project investigates how physically meaningful Bird's-Eye-View (BEV) representations combined with reliability-aware feature fusion and lightweight neural networks can enable efficient terrain understanding using a single stereo camera. The final architecture was developed through systematic experimentation involving direct point-cloud geometry, classical computer vision, conventional U-Net architectures, an adapted SqUNet-inspired network and lightweight geometric feature-fusion models.
 
 **Final model:** TerraBEV (formerly TerraBEV-Fusion)
 
@@ -16,11 +12,7 @@ The final architecture was developed through systematic experimentation involvin
 
 ## 1. Problem Statement and Research Motivation
 
-Autonomous excavation rovers operate in previously unmapped environments containing craters, trenches, potholes, erosion channels and uneven terrain. While conventional obstacle detection primarily focuses on positive obstacles, negative obstacles are more difficult to identify because their detection requires understanding surrounding terrain geometry rather than simply detecting the presence of an object.
-
-A depression cannot be classified as a crater based on depth alone. Trenches, potholes and naturally sloping surfaces can produce similar geometric responses. Furthermore, stereo-camera self-occlusion frequently prevents the deepest portions of craters from being observed.
-
-TerraBEV investigates whether multiple complementary geometric representations derived from a single stereo point cloud can provide sufficient information for:
+Autonomous excavation rovers operate in previously unmapped environments containing craters, trenches, potholes, erosion channels and uneven terrain. While conventional obstacle detection primarily focuses on positive obstacles, negative obstacles are more difficult to identify because their detection requires understanding surrounding terrain geometry rather than simply detecting the presence of an object. A depression cannot be classified as a crater based on depth alone. Trenches, potholes and naturally sloping surfaces can produce similar geometric responses. Furthermore, stereo-camera self-occlusion frequently prevents the deepest portions of craters from being observed. TerraBEV investigates whether multiple complementary geometric representations derived from a single stereo point cloud can provide sufficient information for:
 
 - Crater detection and semantic segmentation.
 - Discrimination between craters and other negative terrain obstacles.
@@ -93,9 +85,7 @@ This separation allows the network to focus on semantic interpretation while ret
 
 ### Stereo Point-Cloud Processing
 
-Terrain measurements are obtained using a single ZED 2i stereo camera. The resulting XYZ point cloud is transformed into a gravity-aligned rover-centric coordinate frame to maintain consistent metric elevation information.
-
-The point cloud is filtered and rasterized over a local region of interest.
+Terrain measurements are obtained using a single ZED 2i stereo camera. The resulting XYZ point cloud is transformed into a gravity-aligned rover-centric coordinate frame to maintain consistent metric elevation information. The point cloud is filtered and rasterized over a local region of interest.
 
 | Parameter | Configuration |
 |---|---|
@@ -136,9 +126,7 @@ The experiments demonstrated that reference-surface estimation has a significant
 
 ### Additional Geometric Representations
 
-The ROS 2 processing package also generates additional representations such as point density, height standard deviation and surface normals.
-
-These provide further information for geometric analysis and future ablation experiments. They are not additional inputs to the final seven-channel TerraBEV network.
+The ROS 2 processing package also generates additional representations such as point density, height standard deviation and surface normals. These provide further information for geometric analysis and future ablation experiments. They are not additional inputs to the final seven-channel TerraBEV network.
 
 ## 4. Classical Geometric and Computer Vision Approaches
 
@@ -146,9 +134,7 @@ Before developing the final neural architecture, direct geometric methods and cl
 
 ### E01: Direct Point-Cloud Geometric Detection
 
-The first experiment investigated crater detection directly from stereo-derived XYZ measurements without initially converting the point cloud into a BEV representation.
-
-The processing procedure consisted of:
+The first experiment investigated crater detection directly from stereo-derived XYZ measurements without initially converting the point cloud into a BEV representation. The processing procedure consisted of:
 
 1. Removing non-finite and out-of-range points.
 2. Cropping the point cloud to a common 6 m × 6 m region.
@@ -159,21 +145,11 @@ The processing procedure consisted of:
 7. Extracting geometric features including width, length, depth, circularity, elongation and radial depth profile.
 8. Classifying candidates as craters or other negative terrain obstacles.
 
-Global and restricted local reference estimation were investigated alongside variations in clustering parameters and geometric classification constraints.
-
-A significant limitation was identified: stereo-camera self-occlusion frequently prevents complete crater geometry from being observed.
-
-Of the 29 in-grid crater instances in the selected training subset, only 14 satisfied the minimum evaluation visibility criteria. Furthermore, 27 of the 29 instances had less than 50% visibility.
-
-This motivated the investigation of partial-arc classification instead of relying exclusively on complete crater geometry.
-
-The E01 geometric baseline was also tested on the physical rover and exhibited similar detection behaviour. This physical experiment applies to the E01 baseline and not to the final learned architecture.
+Global and restricted local reference estimation were investigated alongside variations in clustering parameters and geometric classification constraints. A significant limitation was identified: stereo-camera self-occlusion frequently prevents complete crater geometry from being observed. Of the 29 in-grid crater instances in the selected training subset, only 14 satisfied the minimum evaluation visibility criteria. Furthermore, 27 of the 29 instances had less than 50% visibility. This motivated the investigation of partial-arc classification instead of relying exclusively on complete crater geometry. The E01 geometric baseline was also tested on the physical rover and exhibited similar detection behaviour. This physical experiment applies to the E01 baseline and not to the final learned architecture.
 
 ### E02: Classical BEV-Based Detection
 
-The second experiment investigated whether converting stereo measurements into structured BEV representations could simplify crater detection and improve computational efficiency.
-
-The detection pipeline consisted of:
+The second experiment investigated whether converting stereo measurements into structured BEV representations could simplify crater detection and improve computational efficiency. The detection pipeline consisted of:
 
 - Validity-aware smoothing.
 - Terrain-relative residual depth calculation.
@@ -182,11 +158,7 @@ The detection pipeline consisted of:
 - Connected-component extraction.
 - Geometric candidate classification.
 
-Unlike E01, connected-component extraction operates on a regular BEV grid instead of clustering individual 3D points.
-
-Rigid geometric rejection criteria were replaced with a weighted feature score incorporating candidate geometry and shape information. This allowed partially observed craters to remain eligible for classification when sufficient supporting evidence was present.
-
-A total of 64 configurations were initially evaluated using training observations. Eight shortlisted configurations were subsequently evaluated on the complete validation dataset.
+Unlike E01, connected-component extraction operates on a regular BEV grid instead of clustering individual 3D points. Rigid geometric rejection criteria were replaced with a weighted feature score incorporating candidate geometry and shape information. This allowed partially observed craters to remain eligible for classification when sufficient supporting evidence was present. A total of 64 configurations were initially evaluated using training observations. Eight shortlisted configurations were subsequently evaluated on the complete validation dataset.
 
 **Key findings:**
 
@@ -195,15 +167,11 @@ A total of 64 configurations were initially evaluated using training observation
 - Spatial arrangements of geometric features were more important than considering individual feature magnitudes independently.
 - Connected-component extraction on a regular grid was considerably less expensive than point-cloud clustering.
 
-The classical BEV detector was approximately 15 times faster than the direct point-cloud detector at the measured processing boundary.
-
-These findings motivated the use of learned geometric feature fusion instead of relying entirely on manually designed classification rules.
+The classical BEV detector was approximately 15 times faster than the direct point-cloud detector at the measured processing boundary. These findings motivated the use of learned geometric feature fusion instead of relying entirely on manually designed classification rules.
 
 ## 5. Learned Geometric Representations and Network Experiments
 
-The next phase investigated whether neural segmentation architectures could overcome the limitations of manually designed geometric classification.
-
-U-Net was selected as the primary neural baseline because its encoder-decoder structure combines local spatial information with higher-level contextual features through skip connections.
+The next phase investigated whether neural segmentation architectures could overcome the limitations of manually designed geometric classification. U-Net was selected as the primary neural baseline because its encoder-decoder structure combines local spatial information with higher-level contextual features through skip connections.
 
 ### Experimental Progression
 
@@ -220,29 +188,15 @@ U-Net was selected as the primary neural baseline because its encoder-decoder st
 
 ### Height-Based U-Net: E05
 
-E05 investigated a minimal geometric representation consisting of height and validity.
-
-This experiment established whether the terrain elevation map alone, together with information about missing measurements, could provide effective crater segmentation.
+E05 investigated a minimal geometric representation consisting of height and validity. This experiment established whether the terrain elevation map alone, together with information about missing measurements, could provide effective crater segmentation.
 
 ### Multi-BEV U-Net: E06
 
-E06 extended the same conventional U-Net architecture using all seven geometric representations.
-
-This experiment was designed to investigate the contribution of complementary terrain properties while keeping the primary network architecture unchanged.
-
-The additional geometric inputs improved robustness to missing measurements but also revealed trench misclassification, indicating the need for better feature selection and fusion.
+E06 extended the same conventional U-Net architecture using all seven geometric representations. This experiment was designed to investigate the contribution of complementary terrain properties while keeping the primary network architecture unchanged. The additional geometric inputs improved robustness to missing measurements but also revealed trench misclassification, indicating the need for better feature selection and fusion.
 
 ### SqUNet-Inspired Architecture: E07
 
-E07 investigated an adapted architecture inspired by SqUNet.
-
-SqUNet introduces smaller U-shaped feature-extraction structures within the main encoder-decoder network to capture contextual information at different spatial scales.
-
-An adapted implementation was developed using the same seven-channel BEV representation as E06.
-
-The experiment improved negative-obstacle differentiation but substantially increased computational complexity.
-
-The implementation is SqUNet-inspired and is not claimed to be an exact reproduction of the published architecture.
+E07 investigated an adapted architecture inspired by SqUNet. SqUNet introduces smaller U-shaped feature-extraction structures within the main encoder-decoder network to capture contextual information at different spatial scales. An adapted implementation was developed using the same seven-channel BEV representation as E06. The experiment improved negative-obstacle differentiation but substantially increased computational complexity. The implementation is SqUNet-inspired and is not claimed to be an exact reproduction of the published architecture.
 
 ### Training and Optimization Procedure
 
@@ -330,9 +284,7 @@ The fused features are processed through a compact three-stage U-Net-inspired en
 | Spatial reconstruction | Skip connections |
 | Context extraction | Depthwise dilated convolutions |
 
-Depthwise dilated convolutions operate at different dilation rates to capture contextual information across multiple spatial scales.
-
-Unlike the adapted SqUNet implementation, the final architecture avoids computationally expensive nested encoder-decoder structures.
+Depthwise dilated convolutions operate at different dilation rates to capture contextual information across multiple spatial scales. Unlike the adapted SqUNet implementation, the final architecture avoids computationally expensive nested encoder-decoder structures.
 
 **Total trainable parameters: 507,299.**
 
@@ -343,34 +295,24 @@ The network generates separate semantic predictions for:
 - Crater regions.
 - Other negative terrain obstacles.
 
-This distinction prevents every detected depression from being classified as a crater.
-
-Connected-component analysis is subsequently used to extract individual crater instances.
-
-Watershed-based instance separation was also investigated but was not retained because it did not improve the validation selection objective sufficiently.
+This distinction prevents every detected depression from being classified as a crater. Connected-component analysis is subsequently used to extract individual crater instances. Watershed-based instance separation was also investigated but was not retained because it did not improve the validation selection objective sufficiently.
 
 ### Metric Geometry Reconstruction
 
-The final architecture separates semantic interpretation from physical geometry reconstruction.
-
-Using predicted segmentation masks and measured terrain representations, the system estimates:
+The final architecture separates semantic interpretation from physical geometry reconstruction. Using predicted segmentation masks and measured terrain representations, the system estimates:
 
 - Crater centre position.
 - Equivalent diameter.
 - Maximum observable depth.
 - Observable volume deficit.
 
-Experimental comparisons demonstrated that reconstructing depth using measured residual elevation produced more accurate estimates than relying directly on learned depth regression.
-
-This hybrid approach combines learned terrain interpretation with mathematically derived physical dimensions.
+Experimental comparisons demonstrated that reconstructing depth using measured residual elevation produced more accurate estimates than relying directly on learned depth regression. This hybrid approach combines learned terrain interpretation with mathematically derived physical dimensions.
 
 ## 7. Dataset and Experimental Evaluation
 
 ### Dataset Generation
 
-A custom Gazebo simulation environment was developed to generate controlled terrain configurations and stereo observations.
-
-Terrain geometry was procedurally generated using deterministic random seeds and mathematical height functions.
+A custom Gazebo simulation environment was developed to generate controlled terrain configurations and stereo observations. Terrain geometry was procedurally generated using deterministic random seeds and mathematical height functions.
 
 The environment supported:
 
@@ -382,9 +324,7 @@ The environment supported:
 - Flat, sloped, undulating and rough background surfaces.
 - Partially occluded crater configurations.
 
-Generated height grids were converted into triangulated meshes with corresponding visual and collision geometry.
-
-Ground-truth terrain labels and geometric measurements were derived from the same underlying mathematical terrain representation.
+Generated height grids were converted into triangulated meshes with corresponding visual and collision geometry. Ground-truth terrain labels and geometric measurements were derived from the same underlying mathematical terrain representation.
 
 ### Dataset Statistics
 
@@ -439,23 +379,15 @@ The final architecture demonstrates that a compact geometry-aware network can re
 
 ### Missing-Measurement Robustness
 
-Under 25% prepared-input masking, TerraBEV retained 95.8% of its reported segmentation IoU.
-
-This demonstrates robustness to the evaluated missing-input condition. It does not establish equivalent performance under arbitrary real-world sensor failure or complete physical occlusion.
+Under 25% prepared-input masking, TerraBEV retained 95.8% of its reported segmentation IoU. This demonstrates robustness to the evaluated missing-input condition. It does not establish equivalent performance under arbitrary real-world sensor failure or complete physical occlusion.
 
 ### Multiple-Crater Detection
 
-A demonstrated multiple-crater observation successfully segmented two individual crater instances with individual IoUs exceeding 90%.
-
-A third crater was not visible in the observed height representation and therefore could not be reliably established from the available measurements.
-
-This highlights an important limitation of single-view stereo perception: terrain information that is not observed cannot be reconstructed reliably from the same observation.
+A demonstrated multiple-crater observation successfully segmented two individual crater instances with individual IoUs exceeding 90%. A third crater was not visible in the observed height representation and therefore could not be reliably established from the available measurements. This highlights an important limitation of single-view stereo perception: terrain information that is not observed cannot be reconstructed reliably from the same observation.
 
 ## 8. ROS 2 Geometric Perception Implementation
 
-The repository also contains a ROS 2 implementation for processing stereo point clouds into persistent metric BEV representations.
-
-The package receives a ZED stereo `PointCloud2` stream and generates physically meaningful terrain maps.
+The repository also contains a ROS 2 implementation for processing stereo point clouds into persistent metric BEV representations. The package receives a ZED stereo `PointCloud2` stream and generates physically meaningful terrain maps.
 
 ### Published BEV Representations
 
@@ -596,9 +528,7 @@ TerraBEV demonstrates the potential of lightweight geometry-aware perception, bu
 
 ## 11. Key Contributions
 
-The main contribution of TerraBEV is the integration and optimization of physically interpretable geometric representations with lightweight learned feature fusion for single-stereo-camera negative-obstacle perception.
-
-The key contributions include:
+The main contribution of TerraBEV is the integration and optimization of physically interpretable geometric representations with lightweight learned feature fusion for single-stereo-camera negative-obstacle perception. The key contributions include:
 
 1. A stereo-based geometric terrain-perception pipeline for negative-obstacle detection.
 2. Comparative investigation of direct point-cloud processing and classical BEV-based computer vision.

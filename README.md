@@ -217,9 +217,6 @@ U-Net was selected as the primary neural baseline because its encoder-decoder st
 | E08 | TerraBEV Lite | Reduced geometric representation and lightweight processing | Investigate model efficiency |
 | E09 | TerraBEV Fusion | Geometric features with reliability-aware fusion | Develop the final architecture |
 
-E03 provides an additional RGB-based experimental baseline. The final TerraBEV architecture uses geometric representations rather than RGB appearance for classification.
-
-The E04 implementation is described in the final report but its original notebook is not included in the current repository snapshot.
 
 ### Height-Based U-Net: E05
 

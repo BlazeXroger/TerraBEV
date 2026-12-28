@@ -1,6 +1,30 @@
-# BEV Terrain Perception
+# TerraBEV — BEV Terrain Perception
 
 ROS 2 package for building a persistent, co-registered set of physically meaningful bird's-eye-view terrain representations from a ZED stereo `PointCloud2` stream.
+
+## Research Experiments and Dataset
+
+This repository contains the ROS 2 implementation of the
+TerraBEV multi-representation terrain-perception pipeline,
+along with experimental notebooks exploring point-cloud
+geometry, classical BEV processing and learning-based
+terrain understanding.
+
+The experimental progression includes:
+
+- Direct point-cloud geometric baselines.
+- Classical BEV segmentation.
+- RGB, height and multi-BEV U-Net architectures.
+- SqUNet-inspired multi-BEV experiments.
+- Compact and fusion-based terrain-understanding approaches.
+
+**Dataset:** [TerraBEV Dataset — Kaggle](https://www.kaggle.com/datasets/srivatsansed24b032/terrabev-dataset)
+
+**Research notebooks:** See [Research Experiments](docs/research_experiments.md).
+
+**Evaluation methodology:** See [Evaluation Protocol](docs/evaluation_protocol.md).
+
+---
 
 The package is intentionally structured for the research pipeline:
 
@@ -281,7 +305,7 @@ Never train directly on dynamically normalized preview PNGs. Use the raw `.npy` 
 
 ---
 
-## 9. Package layout
+## 9. ROS 2 Package Layout
 
 ```text
 bev_terrain_perception/

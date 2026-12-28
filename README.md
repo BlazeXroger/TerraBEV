@@ -288,6 +288,19 @@ Two lightweight architectures were developed during the final phase:
 
 TerraBEV-Fusion was selected based on validation performance, negative-obstacle differentiation, computational efficiency and robustness. It was subsequently renamed **TerraBEV** as the final architecture.
 
+<p align="center">
+  <img
+    src="Terrabev_final_architecture.png"
+    alt="TerraBEV final architecture showing stereo point-cloud processing, seven geometric BEV representations, reliability-aware feature fusion, lightweight multi-scale encoder-decoder, crater segmentation and metric geometry reconstruction"
+    width="100%"
+  />
+</p>
+
+<p align="center">
+  <em>Figure 1. Overall architecture of TerraBEV.</em>
+</p>
+
+
 
 ### Reliability-Aware Geometric Feature Fusion
 
